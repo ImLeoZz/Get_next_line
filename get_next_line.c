@@ -6,7 +6,7 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:44:30 by lemille           #+#    #+#             */
-/*   Updated: 2026/11/26 09:37:27 by lemille          ###   ########lyon.fr   */
+/*   Updated: 2026/11/27 12:11:47 by lemille          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,17 +16,25 @@
 
 char	*get_next_line(int fd)
 {
-	static char	*remain;
-	char		*dest;
-	size_t		k;
+	static char		*remain;
+	char			*dest;
+	int				k;
 
 	k = 0;
 	dest = malloc((BUFFER_SIZE) + 1);
 	if (!dest)
 		return (NULL);
-	while (ft_strchr(remain, '\n'))
+	while (!ft_strchr(remain, '\n'))
 	{
-		//blud
+		k = read(fd, dest, BUFFER_SIZE);
+		dest[k] = '\0';
+		if (k < 0)
+			break ;
+		else if (k == 0)
+			break ;
+		else
+			break ;
 	}
+	free(dest);
 	return (dest);
 }
