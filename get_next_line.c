@@ -6,7 +6,7 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:44:30 by lemille           #+#    #+#             */
-/*   Updated: 2026/11/27 12:11:47 by lemille          ###   ########lyon.fr   */
+/*   Updated: 2026/11/27 16:51:37 by lemille          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ char	*get_next_line(int fd)
 {
 	static char		*remain;
 	char			*dest;
+	char			*temp;
 	int				k;
 
 	k = 0;
@@ -27,14 +28,20 @@ char	*get_next_line(int fd)
 	while (!ft_strchr(remain, '\n'))
 	{
 		k = read(fd, dest, BUFFER_SIZE);
-		dest[k] = '\0';
 		if (k < 0)
-			break ;
-		else if (k == 0)
+		{
+			free(dest);
+			return (NULL);
+		}
+		dest[k] = '\0';
+		if (k == 0)
 			break ;
 		else
-			break ;
+		{
+			temp = ft_strjoin(remain, dest);
+			free(remain);
+			remain = temp;
+		}
 	}
-	free(dest);
 	return (dest);
 }
