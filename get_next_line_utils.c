@@ -6,25 +6,32 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 08:40:38 by lemille           #+#    #+#             */
-/*   Updated: 2026/11/30 08:04:01 by lemille          ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 08:39:01 by lemille          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 
-char	*ft_clean_remain(char *remain)
+char	*ft_strldup(const char *src, size_t size)
 {
-	char	*rest;
+	char	*dest;
+	size_t	k;
+	size_t	l;
 
-	return (rest);
-}
-
-char	*ft_extract_line(char *remain)
-{
-	char	*line;
-
-
-	return (line);
+	l = 0;
+	k = 0;
+	if (size == 0)
+		return (NULL);
+	dest = malloc(size + 1);
+	if (!dest)
+		return (NULL);
+	while (k < size && *src)
+	{
+		dest[l++] = *src++;
+		k++;
+	}
+	dest[l] = '\0';
+	return (dest);
 }
 
 size_t	ft_get_newline(const char *s)

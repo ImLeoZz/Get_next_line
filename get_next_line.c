@@ -6,7 +6,7 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:44:30 by lemille           #+#    #+#             */
-/*   Updated: 2026/11/27 16:51:37 by lemille          ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 08:46:12 by lemille          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,37 @@
 #include <stdlib.h>
 #include <unistd.h>
 
+static char	*ft_clean_remain(char *remain)
+{
+	char	*rest;
+
+	remain += 1;
+	rest = remain;
+	return (rest);
+}
+
+static char	*ft_extract_line(char *remain)
+{
+	char	*line;
+	size_t	k;
+
+	k = 0;
+	while (remain[k] && remain[k] != '\n')
+		k++;
+	if (remain[k] == '\n')
+		k++;
+	line = ft_strldup(remain, k);
+	if (!line)
+		return (NULL);
+	return (line);
+}
+
 char	*get_next_line(int fd)
 {
 	static char		*remain;
 	char			*dest;
 	char			*temp;
+	char			*line;
 	int				k;
 
 	k = 0;
@@ -43,5 +69,10 @@ char	*get_next_line(int fd)
 			remain = temp;
 		}
 	}
-	return (dest);
+	free(dest);
+	if (!remain || remain[0] == '\0')
+		return (NULL);
+	line = ft_extract_line(remain);
+	remain = ft_clean_remain(remain);
+	return (line);
 }
