@@ -6,11 +6,26 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 08:40:38 by lemille           #+#    #+#             */
-/*   Updated: 2026/11/27 16:50:33 by lemille          ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 08:04:01 by lemille          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
+
+char	*ft_clean_remain(char *remain)
+{
+	char	*rest;
+
+	return (rest);
+}
+
+char	*ft_extract_line(char *remain)
+{
+	char	*line;
+
+
+	return (line);
+}
 
 size_t	ft_get_newline(const char *s)
 {
@@ -40,34 +55,30 @@ char	*ft_strchr(const char *s, int c)
 	return (0);
 }
 
-char	*get_next_line(int fd)
+char	*ft_strjoin(char const *s1, char const *s2)
 {
-	static char		*remain;
-	char			*dest;
-	char			*temp;
-	int				k;
+	size_t	dest_len;
+	size_t	s1_len;
+	size_t	s2_len;
+	char	*dest;
+	size_t	k;
 
-	k = 0;
-	dest = malloc((BUFFER_SIZE) + 1);
+	k = -1;
+	s1_len = 0;
+	s2_len = 0;
+	while (s1 != NULL && s1[s1_len])
+		s1_len++;
+	while (s2[s2_len])
+		s2_len++;
+	dest_len = s1_len + s2_len + 1;
+	dest = malloc(dest_len);
 	if (!dest)
 		return (NULL);
-	while (!ft_strchr(remain, '\n'))
-	{
-		k = read(fd, dest, BUFFER_SIZE);
-		if (k < 0)
-		{
-			free(dest);
-			return (NULL);
-		}
-		dest[k] = '\0';
-		if (k == 0)
-			break ;
-		else
-		{
-			temp = ft_strjoin(remain, dest);
-			free(remain);
-			remain = temp;
-		}
-	}
+	while (++k < s1_len)
+		dest[k] = s1[k];
+	s2_len = 0;
+	while (k < dest_len && s2[s2_len])
+		dest[k++] = s2[s2_len++];
+	dest[k] = '\0';
 	return (dest);
 }
