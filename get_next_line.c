@@ -6,11 +6,12 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:44:30 by lemille           #+#    #+#             */
-/*   Updated: 2026/11/30 10:28:54 by lemille          ###   ########.fr       */
+/*   Updated: 2026/11/30 11:00:03 by lemille          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 
@@ -32,7 +33,10 @@ static char	*ft_clean_remain(char *remain)
 		m++;
 	rest = malloc(m + 1);
 	if (!rest)
+	{
+		free(remain);
 		return (NULL);
+	}
 	while (remain[k])
 		rest[l++] = remain[k++];
 	rest[l] = '\0';
@@ -75,6 +79,7 @@ char	*get_next_line(int fd)
 		{
 			free(dest);
 			free(remain);
+			remain = NULL;
 			return (NULL);
 		}
 		dest[k] = '\0';
@@ -89,8 +94,13 @@ char	*get_next_line(int fd)
 	}
 	free(dest);
 	if (!remain || remain[0] == '\0')
+	{
+		free(remain);
+		remain = NULL;
 		return (NULL);
+	}
 	line = ft_extract_line(remain);
-	remain = ft_clean_remain(remain);
+	if (line)
+		remain = ft_clean_remain(remain);
 	return (line);
 }
