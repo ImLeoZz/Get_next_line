@@ -6,7 +6,7 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:44:30 by lemille           #+#    #+#             */
-/*   Updated: 2026/11/30 09:02:27 by lemille          ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 09:04:03 by lemille          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,15 +24,17 @@ static char	*ft_clean_remain(char *remain)
 
 	l = 0;
 	m = 0;
-	k = ft_get_newline(remain);
+	k = ft_get_newline(remain) + 1;
 	temp = k;
-	while (remain[temp])
+	while (remain[temp++])
 		m++;
 	rest = malloc(m + 1);
 	if (!rest)
 		return (NULL);
 	while (remain[k])
 		rest[l++] = remain[k++];
+	rest[l] = '\0';
+	free(remain);
 	return (rest);
 }
 
