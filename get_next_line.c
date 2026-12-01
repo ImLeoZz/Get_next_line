@@ -6,12 +6,11 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:44:30 by lemille           #+#    #+#             */
-/*   Updated: 2026/12/01 16:44:24 by lemille          ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 16:49:39 by lemille          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-#include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 
@@ -112,5 +111,10 @@ char	*get_next_line(int fd)
 		return (NULL);
 	}
 	remain = ft_clean_remain(remain);
+	if (!remain)
+	{
+		free(line);
+		return (NULL);
+	}
 	return (line);
 }
