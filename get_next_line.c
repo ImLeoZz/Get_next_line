@@ -6,7 +6,7 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:44:30 by lemille           #+#    #+#             */
-/*   Updated: 2026/12/01 16:49:39 by lemille          ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 17:21:42 by lemille          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,11 @@ char	*get_next_line(int fd)
 	k = 0;
 	dest = malloc((BUFFER_SIZE) + 1);
 	if (!dest)
+	{
+		free(remain);
+		remain = NULL;
 		return (NULL);
+	}
 	while (!ft_strchr(remain, '\n'))
 	{
 		k = read(fd, dest, BUFFER_SIZE);
