@@ -6,7 +6,7 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:44:30 by lemille           #+#    #+#             */
-/*   Updated: 2026/11/30 11:55:48 by lemille          ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 16:44:24 by lemille          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,6 +90,11 @@ char	*get_next_line(int fd)
 			temp = ft_strjoin(remain, dest);
 			free(remain);
 			remain = temp;
+			if (!remain)
+			{
+				free(dest);
+				return (NULL);
+			}
 		}
 	}
 	free(dest);
@@ -100,7 +105,12 @@ char	*get_next_line(int fd)
 		return (NULL);
 	}
 	line = ft_extract_line(remain);
-	if (line)
-		remain = ft_clean_remain(remain);
+	if (!line)
+	{
+		free(remain);
+		remain = NULL;
+		return (NULL);
+	}
+	remain = ft_clean_remain(remain);
 	return (line);
 }
