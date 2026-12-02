@@ -6,7 +6,7 @@
 /*   By: lemille <lemille@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:44:30 by lemille           #+#    #+#             */
-/*   Updated: 2026/12/01 17:21:42 by lemille          ###   ########lyon.fr   */
+/*   Updated: 2026/12/02 18:05:11 by lemille          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,66 +59,63 @@ static char	*ft_extract_line(char *remain)
 	return (line);
 }
 
-char	*get_next_line(int fd)
+static char	*ft_read_loop(int fd, char *remain)
 {
-	static char		*remain;
-	char			*dest;
-	char			*temp;
-	char			*line;
-	int				k;
+	char	*dest;
+	char	*temp;
+	int		k;
 
-	k = 0;
 	dest = malloc((BUFFER_SIZE) + 1);
 	if (!dest)
-	{
-		free(remain);
-		remain = NULL;
-		return (NULL);
-	}
+		return (free(remain), NULL);
 	while (!ft_strchr(remain, '\n'))
 	{
 		k = read(fd, dest, BUFFER_SIZE);
 		if (k < 0)
-		{
-			free(dest);
-			free(remain);
-			remain = NULL;
-			return (NULL);
-		}
+			return (free(dest), free(remain), NULL);
 		dest[k] = '\0';
 		if (k == 0)
 			break ;
-		else
-		{
-			temp = ft_strjoin(remain, dest);
-			free(remain);
-			remain = temp;
-			if (!remain)
-			{
-				free(dest);
-				return (NULL);
-			}
-		}
+		temp = ft_strjoin(remain, dest);
+		free(remain);
+		remain = temp;
+		if (!remain)
+			return (free(dest), NULL);
 	}
 	free(dest);
-	if (!remain || remain[0] == '\0')
+	return (remain);
+}
+
+static char	*ft_finish(char **remain)
+{
+	char	*line;
+
+	if (!*remain || (*remain)[0] == '\0')
 	{
-		free(remain);
-		remain = NULL;
+		free(*remain);
+		*remain = NULL;
 		return (NULL);
 	}
-	line = ft_extract_line(remain);
+	line = ft_extract_line(*remain);
 	if (!line)
 	{
-		free(remain);
-		remain = NULL;
+		free(*remain);
+		*remain = NULL;
 		return (NULL);
 	}
-	remain = ft_clean_remain(remain);
-	if (!remain)
+	*remain = ft_clean_remain(*remain);
+	if (!*remain)
 	{
 		free(line);
 		return (NULL);
 	}
 	return (line);
+}
+
+char	*get_next_line(int fd)
+{
+	static char	*remain;
+
+	remain = ft_read_loop(fd, remain);
+	return (ft_finish(&remain));
 }
